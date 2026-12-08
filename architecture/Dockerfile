@@ -10,7 +10,7 @@
 
 # The war is architecture independent: build it once, natively.
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c AS bau
-ARG STRUCTURIZR_COMMIT=da99caf2f2857e5373f7b58569152274f1725ba3
+ARG STRUCTURIZR_COMMIT=b5368825527f2f44ce8e5c148947a0d746dc1f99
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
