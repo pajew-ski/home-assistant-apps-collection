@@ -9,7 +9,7 @@
 # commit is bumped by hand together with `version` in config.yaml.
 
 # The war is architecture independent: build it once, natively.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c AS bau
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble@sha256:4b8048a40721206a8880e8cd3a6a699fb3d94be4afb5c8ff587bbd8b303149a1 AS bau
 ARG STRUCTURIZR_COMMIT=b5368825527f2f44ce8e5c148947a0d746dc1f99
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates \
@@ -20,7 +20,7 @@ RUN git init -q . \
     && git checkout -q FETCH_HEAD \
     && ./mvnw -q -B -P 'exclude-playwright,!include-playwright' -pl structurizr-application -am package -DskipTests
 
-FROM eclipse-temurin:25-jre-noble@sha256:f3dd0838e69b881cc382237d5901e74ae3705b1056ad964b2e0e523b174fef99
+FROM eclipse-temurin:25-jre-noble@sha256:e1f573688f5faf6da5726c0edc3a52bfd8b160f512532ba3aa5a37a79d5c9ffb
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends nginx curl jq \
